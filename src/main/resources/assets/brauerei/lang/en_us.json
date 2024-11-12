@@ -1,3 +1,5 @@
 {
-
+	"item.brauerei.hops": "Hops",
+	"creativetab.brauerei.brauerei_tab": "Brauerei",
+	"block.brauerei.hops_crop": "Hops Crop"
 }

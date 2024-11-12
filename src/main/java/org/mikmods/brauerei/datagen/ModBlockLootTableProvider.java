@@ -10,8 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -40,7 +38,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HopsCropBlock.AGE, HopsCropBlock.MAX_AGE));
 
         add(ModBlocks.HOPS_CROP.get(), createCropDrops(ModBlocks.HOPS_CROP.get(), ModItems.HOPS.get(),
-                ModItems.HOPS_SEED.get(), ageCondition));
+                ModItems.HOPS_SEEDS.get(), ageCondition));
 
     }
 

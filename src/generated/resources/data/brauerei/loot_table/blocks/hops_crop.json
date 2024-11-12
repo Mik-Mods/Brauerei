@@ -27,7 +27,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "brauerei:hops_seed"
+              "name": "brauerei:hops_seeds"
             }
           ]
         }
@@ -59,7 +59,7 @@
               }
             }
           ],
-          "name": "brauerei:hops_seed"
+          "name": "brauerei:hops_seeds"
         }
       ],
       "rolls": 1.0

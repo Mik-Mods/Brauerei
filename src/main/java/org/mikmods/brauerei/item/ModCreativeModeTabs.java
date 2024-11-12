@@ -7,8 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
-import org.mikmods.brauerei.block.ModBlocks;
-
 import java.util.function.Supplier;
 
 public class ModCreativeModeTabs {
@@ -20,8 +18,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.brauerei.brauerei_tab"))
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.HOPS.get());
-                        output.accept(ModItems.HOPS_SEED.get());
-
+                        output.accept(ModItems.HOPS_SEEDS.get());
                     }).build());
 
     public static void register(IEventBus eventBus) {
