@@ -1,12 +1,12 @@
 package org.mikmods.brauerei;
 
-import org.mikmods.brauerei.Config;
 import org.mikmods.brauerei.block.ModBlocks;
 import org.mikmods.brauerei.item.ModItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -38,6 +38,10 @@ public class Brauerei {
         ModItems.register(modEventBus);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+    }
+    
+    public static ResourceLocation rl(String value) {
+    	return ResourceLocation.fromNamespaceAndPath(MOD_ID, value);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
