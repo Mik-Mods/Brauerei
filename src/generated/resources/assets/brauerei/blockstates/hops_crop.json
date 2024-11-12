@@ -8,6 +8,9 @@
     },
     "age=2": {
       "model": "brauerei:block/hops_stage_2"
+    },
+    "age=3": {
+      "model": "brauerei:block/hops_stage_3"
     }
   }
 }

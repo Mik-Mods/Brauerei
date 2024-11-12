@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.mikmods.brauerei.item.ModItems;
 
 public class HopsCropBlock extends CropBlock {
-    public static final int MAX_AGE = 2;
-    public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
+    public static final int MAX_AGE = 3;
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
     public HopsCropBlock(Properties properties) {
         super(properties);
