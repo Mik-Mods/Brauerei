@@ -1,6 +1,8 @@
 package org.mikmods.brauerei;
 
 import org.mikmods.brauerei.Config;
+import org.mikmods.brauerei.block.ModBlocks;
+import org.mikmods.brauerei.item.ModItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -31,6 +33,9 @@ public class Brauerei {
 
         NeoForge.EVENT_BUS.register(this);
 
+        ModBlocks.register(modEventBus);
+
+        ModItems.register(modEventBus);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
