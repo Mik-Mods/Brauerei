@@ -4,6 +4,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -21,11 +22,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> HOPS_CROP = BLOCKS.register("hops_crop",
-            () -> new HopsCropBlock(BlockBehaviour.Properties.of().noCollission()
-                    .randomTicks()
-                    .instabreak()
-                    .sound(SoundType.CROP)
-                    .noOcclusion()));
+            () -> new HopsCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
