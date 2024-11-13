@@ -15,6 +15,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ModItems.HOPS.get());
         basicItem(ModItems.HOPS_SEEDS.get());
+        basicItem(ModItems.YEAST.get());
     }
 
 }
