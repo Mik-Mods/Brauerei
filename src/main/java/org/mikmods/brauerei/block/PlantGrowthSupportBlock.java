@@ -8,7 +8,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class PlantGrowthSupportBlock extends Block {
-	protected static final VoxelShape AABB = Block.box(6.0, 6.0, 0.0, 4.0, 16.0, 4.0);
+	protected static final VoxelShape AABB = Block.box(6.0, 0.0, 6.0, 10.0, 16.0, 10.0);
 
 	public PlantGrowthSupportBlock(Properties properties) {
 		super(properties);
