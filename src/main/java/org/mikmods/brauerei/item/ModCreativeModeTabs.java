@@ -7,6 +7,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
+import org.mikmods.brauerei.registry.ModItems;
+
 import java.util.function.Supplier;
 
 public class ModCreativeModeTabs {
