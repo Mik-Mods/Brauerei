@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "brauerei:block/plant_growth_support"
+  "multipart": [
+    {
+      "apply": {
+        "model": "brauerei:block/plant_growth_support_post"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/plant_growth_support_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/plant_growth_support_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/plant_growth_support_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/plant_growth_support_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
     }
-  }
+  ]
 }

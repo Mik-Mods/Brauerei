@@ -24,7 +24,6 @@ public class ModBlocks {
     
     public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
     		() -> new PlantGrowthSupportBlock(BlockBehaviour.Properties.of()
-                    .noCollission()
                     .instabreak()
                     .sound(SoundType.BAMBOO)
                     .pushReaction(PushReaction.DESTROY)));

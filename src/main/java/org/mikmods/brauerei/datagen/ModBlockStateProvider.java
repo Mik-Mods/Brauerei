@@ -1,12 +1,17 @@
 package org.mikmods.brauerei.datagen;
 
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -26,10 +31,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
     	this.makeHopCrop((CropBlock)ModBlocks.HOPS_CROP.get(), "hops_stage_", "hops_stage_");
     	
-    	this.simpleBlockWithItem(ModBlocks.PLANT_GROWTH_SUPPORT.get(),
-    			this.models().withExistingParent("plant_growth_support", Brauerei.rl("growth_support"))
-    			.texture("growth_support", ResourceLocation.withDefaultNamespace("block/oak_planks"))
-    			.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks")));
+    	this.plantGrowthSupportBlock(ModBlocks.PLANT_GROWTH_SUPPORT.get(),
+    			ResourceLocation.withDefaultNamespace("block/oak_planks"), Brauerei.rl("block/plant_growth_support_side"));
+    }
+    
+    public void plantGrowthSupportBlock(Block block, ResourceLocation postTexture,
+    		ResourceLocation sideTexture) {
+        String baseName = BuiltInRegistries.BLOCK.getKey(block).toString();
+        this.fourWayBlock(block,
+                models().singleTexture(baseName + "_post", Brauerei.rl("block/growth_support_post"), "post", postTexture)
+                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
+                	.renderType("cutout"),
+                models().singleTexture(baseName + "_side", Brauerei.rl("block/growth_support_side"), "side", sideTexture)
+                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
+                	.renderType("cutout"));
+    }
+    
+    public void fourWayBlock(Block block, ModelFile post, ModelFile side) {
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block)
+                .part().modelFile(post).addModel().end();
+        fourWayMultipart(builder, side, false);
+    }
+    
+    public void fourWayMultipart(MultiPartBlockStateBuilder builder, ModelFile side, boolean uvLock) {
+        PipeBlock.PROPERTY_BY_DIRECTION.entrySet().forEach(e -> {
+            Direction dir = e.getKey();
+            if (dir.getAxis().isHorizontal()) {
+                builder.part().modelFile(side).rotationY((((int) dir.toYRot()) + 180) % 360).uvLock(uvLock).addModel()
+                        .condition(e.getValue(), true);
+            }
+        });
     }
     
     private void makeHopCrop(CropBlock block, String modelName, String textureName) {
