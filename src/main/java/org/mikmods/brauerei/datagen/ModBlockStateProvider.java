@@ -27,8 +27,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
     	this.makeHopCrop((CropBlock)ModBlocks.HOPS_CROP.get(), "hops_stage_", "hops_stage_");
     	
     	this.simpleBlockWithItem(ModBlocks.PLANT_GROWTH_SUPPORT.get(),
-    			this.models().singleTexture("plant_growth_support", Brauerei.rl("growth_support"),
-    					"growth_support", ResourceLocation.withDefaultNamespace("block/oak_planks")).renderType("cutout"));
+    			this.models().withExistingParent("plant_growth_support", Brauerei.rl("growth_support"))
+    			.texture("growth_support", ResourceLocation.withDefaultNamespace("block/oak_planks"))
+    			.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks")));
     }
     
     private void makeHopCrop(CropBlock block, String modelName, String textureName) {
