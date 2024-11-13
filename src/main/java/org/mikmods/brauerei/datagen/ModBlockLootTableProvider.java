@@ -18,9 +18,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-import org.mikmods.brauerei.block.ModBlocks;
+import org.mikmods.brauerei.registry.ModBlocks;
 import org.mikmods.brauerei.block.HopsCropBlock;
-import org.mikmods.brauerei.item.ModItems;
+import org.mikmods.brauerei.registry.ModItems;
 
 import java.util.Set;
 

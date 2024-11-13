@@ -1,4 +1,4 @@
-package org.mikmods.brauerei.block;
+package org.mikmods.brauerei.registry;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -9,9 +9,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
-import org.mikmods.brauerei.item.ModItems;
+import org.mikmods.brauerei.block.HopsCropBlock;
+import org.mikmods.brauerei.block.MashTunBlock;
+import org.mikmods.brauerei.block.PlantGrowthSupportBlock;
 
 import java.util.function.Supplier;
 
@@ -28,6 +31,7 @@ public class ModBlocks {
                     .instabreak()
                     .sound(SoundType.BAMBOO)
                     .pushReaction(PushReaction.DESTROY)));
+
 
 
     private static <T extends Block> DeferredBlock<T> registerBlockWithItem(String name, Supplier<T> block) {

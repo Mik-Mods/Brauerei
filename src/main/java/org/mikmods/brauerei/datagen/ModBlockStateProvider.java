@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import java.util.function.Function;
 
 import org.mikmods.brauerei.Brauerei;
-import org.mikmods.brauerei.block.ModBlocks;
+import org.mikmods.brauerei.registry.ModBlocks;
 import org.mikmods.brauerei.block.HopsCropBlock;
 
 public class ModBlockStateProvider extends BlockStateProvider {
