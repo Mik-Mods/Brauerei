@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brauerei:yeast"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yeast_ingredient_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#brauerei:yeast_ingredients"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yeast_ingredient_item"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brauerei:yeast"
+    ]
+  }
+}

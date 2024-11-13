@@ -19,6 +19,7 @@ public class ModCreativeModeTabs {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.HOPS.get());
                         output.accept(ModItems.HOPS_SEEDS.get());
+                        output.accept(ModItems.YEAST.get());
                     }).build());
 
     public static void register(IEventBus eventBus) {

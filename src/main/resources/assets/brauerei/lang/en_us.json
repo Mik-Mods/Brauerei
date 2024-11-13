@@ -1,5 +1,8 @@
 {
 	"item.brauerei.hops": "Hops",
-	"creativetab.brauerei.brauerei_tab": "Brauerei",
-	"block.brauerei.hops_crop": "Hops Crop"
+	"item.brauerei.yeast": "Yeast",
+
+	"block.brauerei.hops_crop": "Hops Seeds",
+
+	"creativetab.brauerei.brauerei_tab": "Brauerei"
 }
