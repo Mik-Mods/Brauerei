@@ -1,0 +1,21 @@
+{
+	"credit": "Made with Blockbench",
+	"elements": [
+		{
+			"name": "growth_support",
+			"from": [6, 0, 6],
+			"to": [10, 16, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 6]},
+			"color": 4,
+			"faces": {
+				"north": {"uv": [0, 0, 4, 16], "texture": "#growth_support"},
+				"east": {"uv": [0, 0, 4, 16], "texture": "#growth_support"},
+				"south": {"uv": [0, 0, 4, 16], "texture": "#growth_support"},
+				"west": {"uv": [0, 0, 4, 16], "texture": "#growth_support"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#growth_support"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#growth_support"}
+			}
+		}
+	],
+	"display": {}
+}

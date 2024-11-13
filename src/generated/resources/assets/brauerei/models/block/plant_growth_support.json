@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "brauerei:block/growth_support",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "brauerei:block/plant_growth_support"
+    "growth_support": "minecraft:block/oak_planks"
   }
 }

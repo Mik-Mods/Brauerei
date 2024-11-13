@@ -1,6 +1,7 @@
 package org.mikmods.brauerei.datagen;
 
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -24,8 +25,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
     	this.makeHopCrop((CropBlock)ModBlocks.HOPS_CROP.get(), "hops_stage_", "hops_stage_");
+    	
     	this.simpleBlockWithItem(ModBlocks.PLANT_GROWTH_SUPPORT.get(),
-    			this.models().cross("plant_growth_support", Brauerei.rl("block/plant_growth_support")).renderType("cutout"));
+    			this.models().singleTexture("plant_growth_support", Brauerei.rl("growth_support"),
+    					"growth_support", ResourceLocation.withDefaultNamespace("block/oak_planks")).renderType("cutout"));
     }
     
     private void makeHopCrop(CropBlock block, String modelName, String textureName) {
