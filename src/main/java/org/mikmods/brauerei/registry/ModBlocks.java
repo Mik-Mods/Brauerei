@@ -9,11 +9,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
 import org.mikmods.brauerei.block.HopsCropBlock;
-import org.mikmods.brauerei.block.MashTunBlock;
 import org.mikmods.brauerei.block.PlantGrowthSupportBlock;
 
 import java.util.function.Supplier;
