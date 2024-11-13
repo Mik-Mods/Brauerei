@@ -11,8 +11,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
-import org.mikmods.brauerei.block.custom.HopsCropBlock;
-import org.mikmods.brauerei.block.custom.PlantGrowthSupportBlock;
 import org.mikmods.brauerei.item.ModItems;
 
 import java.util.function.Supplier;

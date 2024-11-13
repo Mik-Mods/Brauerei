@@ -1,4 +1,4 @@
-package org.mikmods.brauerei.block.custom;
+package org.mikmods.brauerei.block;
 
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
