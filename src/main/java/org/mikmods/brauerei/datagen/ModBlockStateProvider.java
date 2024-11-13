@@ -23,17 +23,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-    	makeHopCrop((CropBlock)ModBlocks.HOPS_CROP.get(), "hops_stage_", "hops_stage_");
+    	this.makeHopCrop((CropBlock)ModBlocks.HOPS_CROP.get(), "hops_stage_", "hops_stage_");
+    	this.simpleBlockWithItem(ModBlocks.PLANT_GROWTH_SUPPORT.get(),
+    			this.models().cross("plant_growth_support", Brauerei.rl("block/plant_growth_support")).renderType("cutout"));
     }
     
-    public void makeHopCrop(CropBlock block, String modelName, String textureName) {
+    private void makeHopCrop(CropBlock block, String modelName, String textureName) {
         Function<BlockState, ConfiguredModel[]> function = state -> hopsStates(state, block, modelName, textureName);
         getVariantBuilder(block).forAllStates(function);
     }
 
     private ConfiguredModel[] hopsStates(BlockState state, CropBlock block, String modelName, String textureName) {
         ConfiguredModel[] models = new ConfiguredModel[1];
-        models[0] = new ConfiguredModel(models().crop(modelName + state.getValue(((HopsCropBlock) block).getAgeProperty()),
+        models[0] = new ConfiguredModel(this.models().crop(modelName + state.getValue(((HopsCropBlock) block).getAgeProperty()),
                 Brauerei.rl("block/" + textureName + state.getValue(((HopsCropBlock) block).getAgeProperty()))).renderType("cutout"));
 
         return models;
