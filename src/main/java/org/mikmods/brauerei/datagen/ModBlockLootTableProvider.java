@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import org.mikmods.brauerei.block.ModBlocks;
-import org.mikmods.brauerei.block.custom.HopsCropBlock;
+import org.mikmods.brauerei.block.HopsCropBlock;
 import org.mikmods.brauerei.item.ModItems;
 
 import java.util.Set;
