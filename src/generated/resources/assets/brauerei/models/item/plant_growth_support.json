@@ -1,0 +1,8 @@
+{
+  "parent": "brauerei:block/plant_growth_support_inventory",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "post": "minecraft:block/oak_planks",
+    "side": "brauerei:block/plant_growth_support_side"
+  }
+}

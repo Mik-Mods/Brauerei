@@ -1,6 +1,5 @@
 {
   "parent": "brauerei:block/growth_support_post_extension",
-  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/oak_planks",
     "post": "minecraft:block/oak_planks"

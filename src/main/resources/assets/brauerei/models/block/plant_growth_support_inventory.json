@@ -1,0 +1,105 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "brauerei:block/plant_growth_support_wire",
+		"particle": "brauerei:block/plant_growth_support_wire"
+	},
+	"elements": [
+		{
+			"name": "post",
+			"from": [6, 0, 6],
+			"to": [10, 16, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 6]},
+			"color": 4,
+			"faces": {
+				"north": {"uv": [0, 0, 4, 16], "texture": "#post"},
+				"east": {"uv": [0, 0, 4, 16], "texture": "#post"},
+				"south": {"uv": [0, 0, 4, 16], "texture": "#post"},
+				"west": {"uv": [0, 0, 4, 16], "texture": "#post"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#post"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#post"}
+			}
+		},
+		{
+			"name": "wires_vertical_1",
+			"from": [8, 0, 0],
+			"to": [8, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 16], "texture": "#side"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"south": {"uv": [0, 0, 0, 16], "texture": "#side"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"up": {"uv": [0, 0, 16, 0], "rotation": 90, "texture": "#side"},
+				"down": {"uv": [0, 0, 16, 0], "rotation": 270, "texture": "#side"}
+			}
+		},
+		{
+			"name": "wires_horizontal_1",
+			"from": [7, 4, 0],
+			"to": [9, 4, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 0], "texture": "#side"},
+				"east": {"uv": [0, 0, 16, 0], "texture": "#side"},
+				"south": {"uv": [0, 0, 2, 0], "texture": "#side"},
+				"west": {"uv": [0, 0, 16, 0], "texture": "#side"},
+				"up": {"uv": [0, 11, 16, 13], "rotation": 270, "texture": "#side"},
+				"down": {"uv": [0, 11, 16, 13], "rotation": 90, "texture": "#side"}
+			}
+		},
+		{
+			"name": "wires_horizontal_2",
+			"from": [7, 11, 0],
+			"to": [9, 11, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 11, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 0], "texture": "#side"},
+				"east": {"uv": [0, 0, 16, 0], "texture": "#side"},
+				"south": {"uv": [0, 0, 2, 0], "texture": "#side"},
+				"west": {"uv": [0, 0, 16, 0], "texture": "#side"},
+				"up": {"uv": [0, 4, 16, 6], "rotation": 270, "texture": "#side"},
+				"down": {"uv": [0, 4, 16, 6], "rotation": 90, "texture": "#side"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 90, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, -90, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 30, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 30, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 2.25, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [35, -45, 0],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"fixed": {
+			"rotation": [180, 90, 0],
+			"scale": [0.7, 0.7, 0.7]
+		}
+	},
+	"groups": [
+		0,
+		{
+			"name": "wires",
+			"origin": [0, 0, 8],
+			"color": 0,
+			"children": [1, 2, 3]
+		}
+	]
+}

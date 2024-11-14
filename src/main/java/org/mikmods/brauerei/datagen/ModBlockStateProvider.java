@@ -37,16 +37,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
     public void plantGrowthSupportBlock(Block block, ResourceLocation postTexture,
     		ResourceLocation sideTexture) {
         String baseName = BuiltInRegistries.BLOCK.getKey(block).toString();
+        // Add block model
         this.fourWayBlock(block,
                 models().singleTexture(baseName + "_post", Brauerei.rl("block/growth_support_post"), "post", postTexture)
-                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
-                	.renderType("cutout"),
+                	.texture("particle", postTexture),
                 models().singleTexture(baseName + "_post_longer", Brauerei.rl("block/growth_support_post_extension"), "post", postTexture)
-                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
-                	.renderType("cutout"),
+                	.texture("particle", postTexture),
                 models().singleTexture(baseName + "_side", Brauerei.rl("block/growth_support_side"), "side", sideTexture)
-                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
+                	.texture("particle", sideTexture)
                 	.renderType("cutout"));
+        // Add item model
+        this.itemModels().singleTexture(baseName, Brauerei.rl("block/plant_growth_support_inventory"), "post", postTexture)
+        	.texture("side", sideTexture).renderType("cutout");
     }
     
     public void fourWayBlock(Block block, ModelFile post, ModelFile postExtension, ModelFile side) {
