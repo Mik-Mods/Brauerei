@@ -23,9 +23,11 @@ public class ModBlocks {
     public static final DeferredBlock<Block> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new HopsCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     
-    public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
+    @SuppressWarnings("deprecation")
+	public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
     		() -> new PlantGrowthSupportBlock(BlockBehaviour.Properties.of()
                     .instabreak()
+                    .forceSolidOff()
                     .sound(SoundType.BAMBOO)
                     .pushReaction(PushReaction.DESTROY)));
 

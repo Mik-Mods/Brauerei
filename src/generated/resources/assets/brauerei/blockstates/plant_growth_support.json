@@ -7,6 +7,14 @@
     },
     {
       "apply": {
+        "model": "brauerei:block/plant_growth_support_post_longer"
+      },
+      "when": {
+        "on_farmland": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "brauerei:block/plant_growth_support_side"
       },
       "when": {

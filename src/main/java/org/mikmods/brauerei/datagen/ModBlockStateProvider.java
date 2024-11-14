@@ -1,12 +1,10 @@
 package org.mikmods.brauerei.datagen;
 
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -20,6 +18,7 @@ import java.util.function.Function;
 import org.mikmods.brauerei.Brauerei;
 import org.mikmods.brauerei.registry.ModBlocks;
 import org.mikmods.brauerei.block.HopsCropBlock;
+import org.mikmods.brauerei.block.PlantGrowthSupportBlock;
 
 public class ModBlockStateProvider extends BlockStateProvider {
 
@@ -42,24 +41,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 models().singleTexture(baseName + "_post", Brauerei.rl("block/growth_support_post"), "post", postTexture)
                 	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
                 	.renderType("cutout"),
+                models().singleTexture(baseName + "_post_longer", Brauerei.rl("block/growth_support_post_extension"), "post", postTexture)
+                	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
+                	.renderType("cutout"),
                 models().singleTexture(baseName + "_side", Brauerei.rl("block/growth_support_side"), "side", sideTexture)
                 	.texture("particle", ResourceLocation.withDefaultNamespace("block/oak_planks"))
                 	.renderType("cutout"));
     }
     
-    public void fourWayBlock(Block block, ModelFile post, ModelFile side) {
-        MultiPartBlockStateBuilder builder = getMultipartBuilder(block)
-                .part().modelFile(post).addModel().end();
-        fourWayMultipart(builder, side, false);
+    public void fourWayBlock(Block block, ModelFile post, ModelFile postExtension, ModelFile side) {
+        MultiPartBlockStateBuilder builder = this.getMultipartBuilder(block)
+                .part().modelFile(post).addModel().end()
+                .part().modelFile(postExtension).addModel().condition(PlantGrowthSupportBlock.ON_FARMLAND, true).end();
+        this.fourWayMultipart(builder, side, false);
     }
     
     public void fourWayMultipart(MultiPartBlockStateBuilder builder, ModelFile side, boolean uvLock) {
-        PipeBlock.PROPERTY_BY_DIRECTION.entrySet().forEach(e -> {
-            Direction dir = e.getKey();
-            if (dir.getAxis().isHorizontal()) {
-                builder.part().modelFile(side).rotationY((((int) dir.toYRot()) + 180) % 360).uvLock(uvLock).addModel()
-                        .condition(e.getValue(), true);
-            }
+        PlantGrowthSupportBlock.PROPERTY_BY_DIRECTION.forEach((dir, value) -> {
+            builder.part().modelFile(side).rotationY((((int) dir.toYRot()) + 180) % 360).uvLock(uvLock).addModel()
+            .condition(value, true);
         });
     }
     
