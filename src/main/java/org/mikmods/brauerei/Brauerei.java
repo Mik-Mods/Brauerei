@@ -2,6 +2,7 @@ package org.mikmods.brauerei;
 
 import org.mikmods.brauerei.registry.ModBlocks;
 import org.mikmods.brauerei.item.ModCreativeModeTabs;
+import org.mikmods.brauerei.registry.ModEffects;
 import org.mikmods.brauerei.registry.ModItems;
 import org.slf4j.Logger;
 
@@ -38,7 +39,8 @@ public class Brauerei {
 
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
-        
+
+        ModEffects.register(modEventBus);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
