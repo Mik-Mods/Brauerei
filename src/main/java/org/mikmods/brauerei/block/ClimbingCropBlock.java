@@ -105,11 +105,9 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
 	
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-		if (super.canSurvive(state, level, pos)) return true;
-		
 		BlockState stateAtPos = level.getBlockState(pos);
-		return stateAtPos.is(ModBlocks.PLANT_GROWTH_SUPPORT.get())
-				|| stateAtPos.is(this);
+		return super.canSurvive(state, level, pos) && (stateAtPos.is(ModBlocks.PLANT_GROWTH_SUPPORT.get())
+				|| stateAtPos.is(this));
 	}
 	
 	@Override
