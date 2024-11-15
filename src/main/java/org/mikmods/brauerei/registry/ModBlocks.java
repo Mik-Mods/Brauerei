@@ -3,14 +3,15 @@ package org.mikmods.brauerei.registry;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
+import org.mikmods.brauerei.block.ClimbingCropBlock;
 import org.mikmods.brauerei.block.HopsCropBlock;
 import org.mikmods.brauerei.block.PlantGrowthSupportBlock;
 
@@ -20,16 +21,22 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Brauerei.MOD_ID);
 
 
-    public static final DeferredBlock<Block> HOPS_CROP = BLOCKS.register("hops_crop",
-            () -> new HopsCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+    @SuppressWarnings("deprecation")
+	public static final DeferredBlock<ClimbingCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
+            () -> new HopsCropBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .forceSolidOff()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
     
     @SuppressWarnings("deprecation")
 	public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
     		() -> new PlantGrowthSupportBlock(BlockBehaviour.Properties.of()
-                    .instabreak()
                     .forceSolidOff()
-                    .sound(SoundType.BAMBOO)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.IGNORE)));
 
 
 

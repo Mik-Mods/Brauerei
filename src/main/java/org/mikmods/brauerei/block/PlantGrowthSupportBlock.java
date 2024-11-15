@@ -7,6 +7,7 @@ import com.google.common.collect.Maps;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedBlock {
+public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedBlock, ClimbableCropBlock {
 	public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
     public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
@@ -50,6 +51,14 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
 	}
 	
 	@Override
+	protected boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+		return (!useContext.getItemInHand().is(this.asItem())
+				&& useContext.getItemInHand().getItem() instanceof BlockItem item
+				&& item.getBlock() instanceof ClimbableCropBlock)
+				|| super.canBeReplaced(state, useContext);
+	}
+	
+	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return AABB;
 	}
@@ -62,14 +71,6 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
 	@Override
     protected FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-	
-	public boolean connectsTo(BlockState state, boolean isSideSolid, Direction direction) {
-        return !isExceptionForConnection(state) && isSideSolid || this.isSame(state);
-    }
-
-    private boolean isSame(BlockState state) {
-        return state.is(this.asBlock());
     }
 	
 	@Override
@@ -88,10 +89,10 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
         BlockState westState = level.getBlockState(westPos);
         BlockState belowState = level.getBlockState(belowPos);
         return super.getStateForPlacement(context)
-            .setValue(NORTH, Boolean.valueOf(this.connectsTo(northState, northState.isFaceSturdy(level, northPos, Direction.SOUTH), Direction.SOUTH)))
-            .setValue(EAST, Boolean.valueOf(this.connectsTo(eastState, eastState.isFaceSturdy(level, eastPos, Direction.WEST), Direction.WEST)))
-            .setValue(SOUTH, Boolean.valueOf(this.connectsTo(southState, southState.isFaceSturdy(level, southPos, Direction.NORTH), Direction.NORTH)))
-            .setValue(WEST, Boolean.valueOf(this.connectsTo(westState, westState.isFaceSturdy(level, westPos, Direction.EAST), Direction.EAST)))
+            .setValue(NORTH, Boolean.valueOf(this.connectsTo(northState, Direction.SOUTH)))
+            .setValue(EAST, Boolean.valueOf(this.connectsTo(eastState, Direction.WEST)))
+            .setValue(SOUTH, Boolean.valueOf(this.connectsTo(southState, Direction.NORTH)))
+            .setValue(WEST, Boolean.valueOf(this.connectsTo(westState, Direction.EAST)))
             .setValue(WATERLOGGED, Boolean.valueOf(fluidstate.getType() == Fluids.WATER))
             .setValue(ON_FARMLAND, Boolean.valueOf(belowState.is(Blocks.FARMLAND)));
     }
@@ -105,8 +106,7 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
         return facing.getAxis().getPlane() == Direction.Plane.HORIZONTAL
             ? state.setValue(
                 PROPERTY_BY_DIRECTION.get(facing),
-                Boolean.valueOf(this.connectsTo(facingState,
-                		facingState.isFaceSturdy(level, facingPos, facing.getOpposite()), facing.getOpposite()))
+                Boolean.valueOf(this.connectsTo(facingState, facing.getOpposite()))
             )
             : facing == Direction.DOWN ? state.setValue(ON_FARMLAND, Boolean.valueOf(facingState.is(Blocks.FARMLAND)))
             : super.updateShape(state, facing, facingState, level, currentPos, facingPos);

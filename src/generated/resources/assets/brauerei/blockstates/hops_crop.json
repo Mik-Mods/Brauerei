@@ -1,16 +1,84 @@
 {
-  "variants": {
-    "age=0": {
-      "model": "brauerei:block/hops_stage_0"
+  "multipart": [
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_post"
+      }
     },
-    "age=1": {
-      "model": "brauerei:block/hops_stage_1"
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_post_longer"
+      },
+      "when": {
+        "on_farmland": "true"
+      }
     },
-    "age=2": {
-      "model": "brauerei:block/hops_stage_2"
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_side"
+      },
+      "when": {
+        "north": "true"
+      }
     },
-    "age=3": {
-      "model": "brauerei:block/hops_stage_3"
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_stage_0"
+      },
+      "when": {
+        "age": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_stage_1"
+      },
+      "when": {
+        "age": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_stage_2"
+      },
+      "when": {
+        "age": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "brauerei:block/hops_crop_stage_3"
+      },
+      "when": {
+        "age": "3"
+      }
     }
-  }
+  ]
 }

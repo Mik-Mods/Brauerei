@@ -1,0 +1,8 @@
+{
+  "parent": "brauerei:block/climbing_crop",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "brauerei:block/hops_crop_stage_1",
+    "texture": "brauerei:block/hops_crop_stage_1"
+  }
+}

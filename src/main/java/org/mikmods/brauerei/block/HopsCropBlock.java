@@ -2,21 +2,19 @@ package org.mikmods.brauerei.block;
 
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.mikmods.brauerei.registry.ModItems;
 
-public class HopsCropBlock extends CropBlock {
+public class HopsCropBlock extends ClimbingCropBlock {
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
     public HopsCropBlock(Properties properties) {
         super(properties);
     }
-
 
     @Override
     protected ItemLike getBaseSeedId() {
@@ -40,6 +38,7 @@ public class HopsCropBlock extends CropBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    	super.createBlockStateDefinition(builder);
         builder.add(AGE);
     }
 }

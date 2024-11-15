@@ -1,0 +1,7 @@
+{
+  "parent": "brauerei:block/growth_support_post_extension",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "post": "minecraft:block/oak_planks"
+  }
+}
