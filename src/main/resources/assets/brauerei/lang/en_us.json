@@ -7,5 +7,7 @@
 	"block.brauerei.hops_crop": "Hops Crop",
 	"block.brauerei.plant_growth_support": "Plant Growth Support",
 
+	"effect.brauerei.drunkness": "Drunk",
+
 	"creativetab.brauerei.brauerei_tab": "Brauerei"
 }
