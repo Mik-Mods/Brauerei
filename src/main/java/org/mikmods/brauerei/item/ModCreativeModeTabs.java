@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.mikmods.brauerei.Brauerei;
+import org.mikmods.brauerei.registry.ModBlocks;
 import org.mikmods.brauerei.registry.ModItems;
 
 import java.util.function.Supplier;
@@ -23,6 +24,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.HOPS_SEEDS.get());
                         output.accept(ModItems.YEAST.get());
                         output.accept(ModItems.GRIST.get());
+                        output.accept(ModBlocks.PLANT_GROWTH_SUPPORT);
                     }).build());
 
     public static void register(IEventBus eventBus) {
