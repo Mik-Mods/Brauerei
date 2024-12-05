@@ -125,12 +125,12 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
         BlockState westState = level.getBlockState(westPos);
         BlockState belowState = level.getBlockState(belowPos);
         return super.getStateForPlacement(context)
-            .setValue(NORTH, Boolean.valueOf(this.connectsTo(northState, Direction.SOUTH)))
-            .setValue(EAST, Boolean.valueOf(this.connectsTo(eastState, Direction.WEST)))
-            .setValue(SOUTH, Boolean.valueOf(this.connectsTo(southState, Direction.NORTH)))
-            .setValue(WEST, Boolean.valueOf(this.connectsTo(westState, Direction.EAST)))
-            .setValue(ON_FARMLAND, Boolean.valueOf(belowState.is(Blocks.FARMLAND)))
-            .setValue(this.getAgeProperty(), Integer.valueOf(0));
+            .setValue(NORTH, this.connectsTo(northState, Direction.SOUTH))
+            .setValue(EAST, this.connectsTo(eastState, Direction.WEST))
+            .setValue(SOUTH, this.connectsTo(southState, Direction.NORTH))
+            .setValue(WEST, this.connectsTo(westState, Direction.EAST))
+            .setValue(ON_FARMLAND, belowState.is(Blocks.FARMLAND))
+            .setValue(this.getAgeProperty(), 0);
     }
 	
 	@Override
@@ -140,7 +140,7 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
                 PROPERTY_BY_DIRECTION.get(facing),
                 Boolean.valueOf(this.connectsTo(facingState, facing.getOpposite()))
             )
-            : facing == Direction.DOWN ? state.setValue(ON_FARMLAND, Boolean.valueOf(facingState.is(Blocks.FARMLAND)))
+            : facing == Direction.DOWN ? state.setValue(ON_FARMLAND, facingState.is(Blocks.FARMLAND))
             : super.updateShape(state, facing, facingState, level, currentPos, facingPos);
     }
 	

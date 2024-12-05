@@ -10,6 +10,7 @@ import org.mikmods.brauerei.registry.ModItems;
 
 public class HopsCropBlock extends ClimbingCropBlock {
     public static final int MAX_AGE = 3;
+    public static final int SECOND_STAGE_MAX_AGE = 4;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
     public HopsCropBlock(Properties properties) {
