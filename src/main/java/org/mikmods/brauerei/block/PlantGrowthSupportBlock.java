@@ -7,6 +7,8 @@ import com.google.common.collect.Maps;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -72,6 +74,27 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
     protected FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
+	
+	@Override
+	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (!level.isAreaLoaded(pos, 1)) return;
+		this.growCropFromBelow();
+	}
+	
+	private void growCropFromBelow(BlockState state, ServerLevel level, BlockPos pos) {
+		BlockState belowState = level.getBlockState(pos.below());
+		
+        if (level.getRawBrightness(pos, 0) >= 9) {
+            int age = this.getAge(state);
+            if (age < this.getMaxAge()) {
+                float f = getGrowthSpeed(state, level, pos);
+                if (net.neoforged.neoforge.common.CommonHooks.canCropGrow(level, pos, state, random.nextInt((int)(25.0F / f) + 1) == 0)) {
+                	level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
+                    net.neoforged.neoforge.common.CommonHooks.fireCropGrowPost(level, pos, state);
+                }
+            }
+        }
+	}
 	
 	@Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
