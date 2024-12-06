@@ -44,12 +44,12 @@ public class PlantGrowthSupportBlock extends Block implements SimpleWaterloggedB
 		super(properties);
 		this.registerDefaultState(
 				this.stateDefinition.any()
-				.setValue(NORTH, Boolean.valueOf(false))
-				.setValue(EAST, Boolean.valueOf(false))
-				.setValue(SOUTH, Boolean.valueOf(false))
-				.setValue(WEST, Boolean.valueOf(false))
-				.setValue(WATERLOGGED, Boolean.valueOf(false))
-				.setValue(ON_FARMLAND, Boolean.valueOf(false)));
+				.setValue(NORTH, Boolean.FALSE)
+				.setValue(EAST, Boolean.FALSE)
+				.setValue(SOUTH, Boolean.FALSE)
+				.setValue(WEST, Boolean.FALSE)
+				.setValue(WATERLOGGED, Boolean.FALSE)
+				.setValue(ON_FARMLAND, Boolean.FALSE));
 	}
 	
 	@Override
