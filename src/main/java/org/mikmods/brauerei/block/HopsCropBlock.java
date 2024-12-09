@@ -1,9 +1,8 @@
 package org.mikmods.brauerei.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -46,34 +45,20 @@ public class HopsCropBlock extends ClimbingCropBlock {
     	super.createBlockStateDefinition(builder);
         builder.add(AGE);
     }
-
+    
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isAreaLoaded(pos, 1)) return;
-
-        if (level.getRawBrightness(pos, 0) >= 9) {
-            int age = this.getAge(state);
-
-            if (age < this.getMaxAge()) {
-                float f = getGrowthSpeed(state, level, pos);
-
-                if (net.neoforged.neoforge.common.CommonHooks.canCropGrow(level, pos, state, random.nextInt((int)(25.0F / f) + 1) == 0)) {
-                    if (age <= FIRST_STAGE_MAX_AGE) {
-                        if (level.getBlockState(pos.above()).isAir()) {
-                            level.setBlock(pos.above(1), getStateForAge(age + 1), 2);
-                        } else {
-                            level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
-                        }
-                    } else if (age == SECOND_STAGE_MAX_AGE) {
-                        if (level.getBlockState(pos.above()).isAir() && level.getBlockState(pos.below()).is(ModBlocks.HOPS_CROP)) {
-                            level.setBlock(pos.above(1), getStateForAge(SECOND_STAGE_MAX_AGE), 2);
-                        } else {
-                            level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
-                        }
-                    }
-
-                    net.neoforged.neoforge.common.CommonHooks.fireCropGrowPost(level, pos, state);
-                }
+    protected void setCropAge(Level level, BlockState state, BlockPos pos, int age) {
+    	if (age <= FIRST_STAGE_MAX_AGE) {
+            if (level.getBlockState(pos.above()).isAir()) {
+                level.setBlock(pos.above(1), getStateForAge(age + 1), 2);
+            } else {
+                level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
+            }
+        } else if (age == SECOND_STAGE_MAX_AGE) {
+            if (level.getBlockState(pos.above()).isAir() && level.getBlockState(pos.below()).is(ModBlocks.HOPS_CROP)) {
+                level.setBlock(pos.above(1), getStateForAge(SECOND_STAGE_MAX_AGE), 2);
+            } else {
+                level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
             }
         }
     }

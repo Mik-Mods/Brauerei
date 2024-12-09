@@ -78,7 +78,7 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
 	public void growCrops(Level level, BlockPos pos, BlockState state) {
 		int age = this.getAge(state) + this.getBonemealAgeIncrease(level);
         if (age <= this.getMaxAge()) {
-        	level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
+        	this.setCropAge(level, state, pos, age);
         }
 	}
 	
@@ -90,12 +90,16 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
             if (age < this.getMaxAge()) {
                 float f = getGrowthSpeed(state, level, pos);
                 if (net.neoforged.neoforge.common.CommonHooks.canCropGrow(level, pos, state, random.nextInt((int)(25.0F / f) + 1) == 0)) {
-                	level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
+                	this.setCropAge(level, state, pos, age);
                     net.neoforged.neoforge.common.CommonHooks.fireCropGrowPost(level, pos, state);
                 }
             }
         }
     }
+	
+	protected void setCropAge(Level level, BlockState state, BlockPos pos, int age) {
+		level.setBlock(pos, state.setValue(this.getAgeProperty(), age), 2);
+	}
 	
 	@Override
 	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
