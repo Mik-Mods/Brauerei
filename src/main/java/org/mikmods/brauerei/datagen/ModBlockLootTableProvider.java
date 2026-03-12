@@ -33,7 +33,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         LootItemCondition.Builder ageCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.HOPS_CROP.get())
-                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HopsCropBlock.AGE, HopsCropBlock.FIRST_STAGE_MAX_AGE));
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HopsCropBlock.AGE, HopsCropBlock.MAX_AGE));
 
         this.add(ModBlocks.HOPS_CROP.get(), this.createCropDrops(ModBlocks.HOPS_CROP.get(), ModItems.HOPS.get(),
                 ModItems.HOPS_SEEDS.get(), ageCondition));
