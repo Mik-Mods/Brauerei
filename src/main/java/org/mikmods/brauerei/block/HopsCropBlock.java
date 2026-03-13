@@ -116,4 +116,24 @@ public class HopsCropBlock extends ClimbingCropBlock {
     protected int getBonemealAgeIncrease(Level level) {
         return 1;
     }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockState belowState = level.getBlockState(pos.below());
+        if (belowState.is(Blocks.FARMLAND)) {
+            return super.canSurvive(state, level, pos);
+        } else {
+            return belowState.is(this);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.canSurvive(level, pos)) {
+            Block.dropResources(state, level, pos);
+
+            level.setBlock(pos, ModBlocks.PLANT_GROWTH_SUPPORT.get().withPropertiesOf(state), 3);
+        }
+        super.tick(state, level, pos, random);
+    }
 }

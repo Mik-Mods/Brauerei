@@ -106,15 +106,14 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
 			FluidState fluid) {
 		return level.setBlock(pos, ModBlocks.PLANT_GROWTH_SUPPORT.get().withPropertiesOf(state), UPDATE_ALL);
 	}
-	
+
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
 
 		BlockState stateAtPos = level.getBlockState(pos);
         BlockState belowState = level.getBlockState(pos.below());
         System.out.println("stateAtPos: " + stateAtPos + " belowState: " + belowState + " canSurvive: " + super.canSurvive(stateAtPos, level, pos) + " " + stateAtPos.is(ModBlocks.PLANT_GROWTH_SUPPORT.get()));
-		return super.canSurvive(state, level, pos) && (stateAtPos.is(ModBlocks.PLANT_GROWTH_SUPPORT.get()) || stateAtPos.is(this))
-                || (belowState.is(ModBlocks.HOPS_CROP));
+		return super.canSurvive(state, level, pos) && (stateAtPos.is(ModBlocks.PLANT_GROWTH_SUPPORT.get()) || stateAtPos.is(this));
 	}
 	
 	@Override
@@ -142,6 +141,9 @@ public abstract class ClimbingCropBlock extends CropBlock implements ClimbableCr
 	
 	@Override
     protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+        if (!state.canSurvive(level, currentPos)) {
+            level.scheduleTick(currentPos, this, 1);
+        }
         return facing.getAxis().getPlane() == Direction.Plane.HORIZONTAL
             ? state.setValue(
                 PROPERTY_BY_DIRECTION.get(facing),
