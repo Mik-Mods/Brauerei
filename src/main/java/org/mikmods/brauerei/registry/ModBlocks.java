@@ -21,20 +21,18 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Brauerei.MOD_ID);
 
 
-    @SuppressWarnings("deprecation")
 	public static final DeferredBlock<ClimbingCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new HopsCropBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
-                    .forceSolidOff()
+                    .noCollission()
                     .randomTicks()
                     .instabreak()
                     .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)));
-    
-    @SuppressWarnings("deprecation")
+
 	public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
     		() -> new PlantGrowthSupportBlock(BlockBehaviour.Properties.of()
-                    .forceSolidOff()
+                    .noCollission()
                     .sound(SoundType.WOOD)
                     .pushReaction(PushReaction.IGNORE)));
 
