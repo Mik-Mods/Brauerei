@@ -28,12 +28,14 @@ public class ModBlocks {
                     .randomTicks()
                     .instabreak()
                     .sound(SoundType.CROP)
+                    .forceSolidOff()
                     .pushReaction(PushReaction.DESTROY)));
 
 	public static final DeferredBlock<Block> PLANT_GROWTH_SUPPORT = registerBlockWithItem("plant_growth_support",
     		() -> new PlantGrowthSupportBlock(BlockBehaviour.Properties.of()
                     .noCollission()
                     .sound(SoundType.WOOD)
+                    .forceSolidOff()
                     .pushReaction(PushReaction.IGNORE)));
 
 
